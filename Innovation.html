@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Innovation - Relay Our Stories</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* CSS Variables */
+        :root {
+            /* Colors */
+            --color-primary: #28628f;
+            --color-primary-light: #75aadb; /* Botswana light blue */
+            --color-primary-dark: #004a75;
+            
+            --color-bg-base: #f9f9f9;
+            --color-bg-surface: #ffffff;
+            --color-bg-alt: #f3f3f3;
+            
+            --color-text-main: #1a1c1c; /* Charcoal */
+            --color-text-muted: #41474f;
+            --color-text-inverse: #ffffff;
+            
+            --color-border: rgba(113, 120, 127, 0.15);
+            
+            /* Typography */
+            --font-headline: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Manrope', sans-serif;
+            
+            /* Layout */
+            --container-max: 1440px;
+            --spacing-section: 6rem;
+            --border-radius-md: 0.5rem;
+            --border-radius-lg: 1rem;
+            
+            /* Shadows */
+            --shadow-sm: 0 4px 14px 0 rgba(40, 98, 143, 0.15);
+            --shadow-md: 0 20px 40px 0 rgba(26, 28, 28, 0.06);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg-base);
+            color: var(--color-text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Signature Texture */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 9999;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .container {
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                padding: 0 3rem;
+            }
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-headline);
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--color-text-main);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Navigation */
+        .site-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--color-border);
+            height: 5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-logo {
+            font-family: var(--font-headline);
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            align-items: center;
+            font-family: var(--font-headline);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        @media (min-width: 1024px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            color: var(--color-text-muted);
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-text-main);
+            transform: scale(1.05);
+        }
+
+        .nav-link.active {
+            color: var(--color-primary-light);
+            border-bottom: 2px solid var(--color-primary-light);
+            padding-bottom: 0.25rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, var(--color-primary), var(--color-primary-light));
+            color: var(--color-text-inverse);
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--border-radius-md);
+            font-family: var(--font-headline);
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 60;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 100%;
+            height: 2px;
+            background-color: var(--color-text-main);
+            transition: all 0.3s ease;
+            transform-origin: left center;
+        }
+
+        @media (max-width: 1023px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .header-btn {
+                display: none;
+            }
+
+            .nav-links {
+                display: flex;
+                position: fixed;
+                top: 5rem;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--color-border);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+                z-index: 40;
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .nav-links.is-open {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: auto;
+            }
+
+            .menu-toggle.is-active span:nth-child(1) {
+                transform: rotate(45deg);
+            }
+            
+            .menu-toggle.is-active span:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .menu-toggle.is-active span:nth-child(3) {
+                transform: rotate(-45deg);
+            }
+
+            .nav-btn-mobile {
+                display: block;
+                width: 100%;
+                text-align: center;
+                margin-top: 1rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .nav-btn-mobile {
+                display: none;
+            }
+        }
+
+        /* Main Content */
+        .site-content {
+            padding-top: 8rem;
+            padding-bottom: 4rem;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-bottom: var(--spacing-section);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 7fr 5fr;
+                gap: 4rem;
+            }
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hero-label {
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-primary);
+            font-weight: 700;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            letter-spacing: -0.03em;
+        }
+
+        @media (min-width: 1024px) {
+            .hero-title {
+                font-size: 4.5rem;
+            }
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--color-text-muted);
+            max-width: 42rem;
+            line-height: 1.8;
+        }
+
+        .hero-visual {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            background-color: var(--color-bg-alt);
+            aspect-ratio: 4 / 5;
+        }
+
+        .hero-visual-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top right, rgba(40, 98, 143, 0.2), transparent);
+            mix-blend-mode: multiply;
+            z-index: 10;
+        }
+
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* BETP Section */
+        .betp-section {
+            background-color: var(--color-bg-alt);
+            padding: var(--spacing-section) 0;
+            margin-bottom: var(--spacing-section);
+        }
+
+        .betp-header {
+            margin-bottom: 4rem;
+            max-width: 48rem;
+        }
+
+        .betp-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .betp-description {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+        }
+
+        .betp-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .betp-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .betp-card {
+            background-color: var(--color-bg-surface);
+            padding: 2rem;
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .betp-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .betp-icon {
+            color: var(--color-primary);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .betp-card-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .betp-card-text {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Sectors Section */
+        .sectors-section {
+            margin-bottom: var(--spacing-section);
+        }
+
+        .sectors-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .sectors-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .sectors-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .sector-card.featured {
+                grid-column: span 2;
+            }
+        }
+
+        .sector-card {
+            background-color: var(--color-bg-surface);
+            border-radius: var(--border-radius-lg);
+            border: 1px solid var(--color-border);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .sector-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            z-index: 2;
+        }
+
+        .sector-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .sector-description {
+            color: var(--color-text-muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .sector-link {
+            color: var(--color-primary-light);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .sector-list {
+            list-style: none;
+            padding: 0 2rem 2rem;
+            color: var(--color-text-muted);
+            font-weight: 600;
+        }
+        
+        .sector-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .sector-list li::before {
+            content: "•";
+            color: var(--color-primary-light);
+            position: absolute;
+            left: 0;
+            font-size: 1.2rem;
+        }
+
+        /* Featured Sector Image Styling */
+        .sector-card.featured .sector-content {
+            background: linear-gradient(to right, var(--color-bg-surface) 60%, transparent);
+            width: 70%;
+        }
+        
+        @media (max-width: 1023px) {
+            .sector-card.featured .sector-content {
+                background: linear-gradient(to bottom, var(--color-bg-surface) 70%, transparent);
+                width: 100%;
+            }
+        }
+
+        .sector-image-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 50%;
+            z-index: 1;
+        }
+        
+        @media (max-width: 1023px) {
+            .sector-image-bg {
+                width: 100%;
+                top: auto;
+                height: 50%;
+            }
+        }
+
+        .sector-image-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0 var(--border-radius-lg) var(--border-radius-lg) 0;
+        }
+        
+        .sector-inline-visual {
+            margin-top: auto;
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            height: 200px;
+        }
+        
+        .sector-inline-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        /* Primary Theme Card */
+        .sector-card.primary-theme {
+            background-color: var(--color-primary-dark);
+            color: var(--color-text-inverse);
+            border: none;
+        }
+        
+        .sector-card.primary-theme .sector-title,
+        .sector-card.primary-theme .sector-description,
+        .sector-card.primary-theme .sector-list {
+            color: var(--color-text-inverse);
+        }
+        
+        .sector-card.primary-theme .sector-list li::before {
+            color: var(--color-primary-light);
+        }
+
+        /* Impact Section */
+        .impact-section {
+            background-color: var(--color-bg-surface);
+            padding: var(--spacing-section) 0;
+            border-top: 1px solid var(--color-border);
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: 4rem;
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+
+        @media (min-width: 1024px) {
+            .impact-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .impact-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .impact-step {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .step-number {
+            font-family: var(--font-headline);
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--color-primary-light);
+            line-height: 1;
+        }
+
+        .step-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-text {
+            color: var(--color-text-muted);
+        }
+
+        .road-ahead-panel {
+            background-color: var(--color-bg-alt);
+            padding: 3rem;
+            border-radius: var(--border-radius-lg);
+        }
+        
+        .panel-intro {
+            color: var(--color-text-muted);
+            margin-bottom: 2rem;
+            font-size: 1.125rem;
+        }
+
+        .challenge-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .challenge-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .alert-icon {
+            background-color: #ffdad6;
+            color: #ba1a1a;
+            width: 1.5rem;
+            height: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .challenge-name {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .challenge-detail {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Sources Section */
+        .sources-section {
+            padding-bottom: 4rem;
+        }
+
+        .sources-label {
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .sources-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .source-link {
+            color: var(--color-primary);
+            text-decoration: underline;
+            text-decoration-color: transparent;
+            transition: text-decoration-color 0.2s ease;
+        }
+
+        .source-link:hover {
+            text-decoration-color: var(--color-primary);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--color-bg-surface);
+            border-top: 1px solid var(--color-border);
+            padding: 3rem 0;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            align-items: center;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-container {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        .footer-logo {
+            font-family: var(--font-headline);
+            font-weight: 800;
+            font-size: 1.25rem;
+        }
+
+        .footer-copyright {
+            color: var(--color-text-muted);
+            font-size: 0.875rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .footer-link {
+            color: var(--color-text-muted);
+            transition: color 0.2s ease;
+        }
+
+        .footer-link:hover {
+            color: var(--color-text-main);
+        }
+    </style>
+</head>
+<body>
+<!-- Header Navigation -->
+<header class="site-header">
+<div class="container nav-container">
+<div class="site-logo">Relay Our Stories</div>
+<button aria-label="Toggle Navigation" class="menu-toggle">
+<span></span>
+<span></span>
+<span></span>
+</button>
+<nav class="nav-links">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link" href="stories.html">Stories</a>
+<a class="nav-link" href="creativity.html">Creativity</a>
+<a class="nav-link active" href="Innovation.html">Innovation</a>
+<a class="nav-link" href="athletics.html">Athletics</a>
+<a class="nav-link" href="About.html">About</a>
+<a class="nav-link" href="Contact.html">Contact</a>
+</nav>
+</div>
+</header>
+<main class="site-content">
+<!-- Hero Section -->
+<section class="hero-section container">
+<div class="hero-grid">
+<div class="hero-content">
+<span class="hero-label">The Digital Pulse</span>
+<h1 class="hero-title">
+                        Innovation in <br/><span class="text-gradient">Botswana</span>
+</h1>
+<p class="hero-description">
+                        Forging the future economy through technological leapfrogging. From the Kalahari to the cloud, discovering the strategies defining a new era of digital resilience.
+                    </p>
+</div>
+<div class="hero-visual">
+<div class="hero-visual-overlay"></div>
+<!-- Replace image below: High-tech server room with glowing blue lights -->
+<img alt="Digital Infrastructure in Botswana" src="assets/images/inno.png"/>
+</div>
+</div>
+</section>
+<!-- BETP Section -->
+<section class="betp-section">
+<div class="container">
+<div class="betp-header">
+<h2 class="betp-title">Botswana Economic Transformation Plan</h2>
+<p class="betp-description">The blueprint for Vision 2036. A strategic pivot from resource-dependence to a knowledge-based ecosystem.</p>
+</div>
+<div class="betp-grid">
+<div class="betp-card">
+<span class="material-symbols-outlined betp-icon">flag</span>
+<h3 class="betp-card-title">Vision 2036 Goals</h3>
+<p class="betp-card-text">Achieving high-income status through diversified, technology-driven sectors and global market integration.</p>
+</div>
+<div class="betp-card">
+<span class="material-symbols-outlined betp-icon">science</span>
+<h3 class="betp-card-title">Innovation Labs</h3>
+<p class="betp-card-text">Establishing localized hubs for R&amp;D, providing infrastructure for indigenous tech solutions and prototyping.</p>
+</div>
+<div class="betp-card">
+<span class="material-symbols-outlined betp-icon">hub</span>
+<h3 class="betp-card-title">Target Sectors</h3>
+<p class="betp-card-text">Prioritizing investment in FinTech, AgriTech, and sustainable energy infrastructure to lead regional progress.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Sectors Focus -->
+<section class="sectors-section container">
+<div class="sectors-grid">
+<!-- Renewable Energy (Featured) -->
+<article class="sector-card featured">
+<div class="sector-content">
+<h3 class="sector-title">Renewable Energy</h3>
+<p class="sector-description">
+                            Targeting a 50% renewable energy mix by 2030. Projects like the Maun solar plant are leading the way, with vast untapped potential in battery storage and localized microgrid development.
+                        </p>
+<a class="sector-link" href="#">Learn about Maun Plant <span class="arrow">→</span></a>
+</div>
+<div class="sector-image-bg">
+<!-- Replace image below: Solar panels -->
+<img alt="Solar Energy Array" src="assets/images/lights.png"/>
+</div>
+</article>
+<!-- Digital Economy -->
+<article class="sector-card primary-theme">
+<div class="sector-content">
+<h3 class="sector-title">Digital Economy</h3>
+<p class="sector-description">
+                            SmartBots and BDIH are laying the fiber for a hyper-connected state. Fintech and e-gov services are bridging the gap between urban centers and remote villages.
+                        </p>
+</div>
+<ul class="sector-list">
+<li>SmartBots Initiative</li>
+<li>Nationwide Broadband reach</li>
+</ul>
+</article>
+<!-- AgriTech -->
+<article class="sector-card">
+<div class="sector-content">
+<h3 class="sector-title">AgriTech</h3>
+<p class="sector-description">
+                            Deploying AI and drone technology for precision farming. Botswana is reinventing its agricultural legacy for the 21st century.
+                        </p>
+<div class="sector-inline-visual">
+<!-- Replace image below: Agricultural Technology icon/image -->
+<img alt="AgriTech representation" src="assets/images/agric.png"/>
+</div>
+</div>
+</article>
+<!-- Eco-Tourism -->
+<article class="sector-card">
+<div class="sector-content">
+<h3 class="sector-title">Eco-Tourism</h3>
+<p class="sector-description">
+                            Merging high-end hospitality with rigorous conservation tech, ensuring the Okavango remains pristine yet accessible.
+                        </p>
+</div>
+</article>
+<!-- STEAM Education -->
+<article class="sector-card">
+<div class="sector-content">
+<h3 class="sector-title">STEAM Ed</h3>
+<p class="sector-description">
+                            Reforming the curriculum to prioritize Science, Technology, and Arts, molding the creators of tomorrow.
+                        </p>
+</div>
+</article>
+</div>
+</section>
+<!-- Impact & Road Ahead Section -->
+<section class="impact-section">
+<div class="container impact-grid">
+<div class="youth-impact">
+<h3 class="impact-title">Investing in Youth</h3>
+<div class="impact-steps">
+<div class="impact-step">
+<span class="step-number">01</span>
+<div class="step-info">
+<h5 class="step-title">YDF Funding Access</h5>
+<p class="step-text">The Youth Development Fund (YDF) provides critical financial support for young entrepreneurs venturing into non-traditional industries.</p>
+</div>
+</div>
+<div class="impact-step">
+<span class="step-number">02</span>
+<div class="step-info">
+<h5 class="step-title">Mentorship Networks</h5>
+<p class="step-text">Pairing seasoned global experts with local tech-founders to navigate the journey from MVP to market-fit.</p>
+</div>
+</div>
+</div>
+</div>
+<aside class="road-ahead-panel">
+<h3 class="impact-title">The Road Ahead</h3>
+<p class="panel-intro">While the roadmap is clear, several hurdles remain in the quest for a digitized nation.</p>
+<ul class="challenge-list">
+<li class="challenge-item">
+<span class="alert-icon">!</span>
+<div class="challenge-info">
+<span class="challenge-name">Execution Paradox</span>
+<span class="challenge-detail">The transition from high-level planning to ground-level implementation remains the primary bottleneck.</span>
+</div>
+</li>
+<li class="challenge-item">
+<span class="alert-icon">!</span>
+<div class="challenge-info">
+<span class="challenge-name">Job Creation Lag</span>
+<span class="challenge-detail">Technological growth must outpace traditional job loss to prevent socioeconomic disparity during the transition.</span>
+</div>
+</li>
+</ul>
+</aside>
+</div>
+</section>
+<!-- Sources Section -->
+<section class="sources-section container">
+<h6 class="sources-label">Verified Sources &amp; References</h6>
+<div class="sources-links">
+<a class="source-link" href="#">Government of Botswana</a>
+<a class="source-link" href="#">Botswana Digital &amp; Innovation Hub</a>
+<a class="source-link" href="#">SmartBots Official Portal</a>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="site-footer">
+<div class="container footer-container">
+<div class="footer-logo">Relay Our Stories</div>
+<div class="footer-copyright">
+                © 2026 Relay Our Stories. Botswana's Digital Pulse.
+            </div>
+<div class="footer-links">
+<a class="footer-link" href="Privacy.html">Privacy Policy</a>
+<a class="footer-link" href="Terms.html">Terms of Service</a>
+<a class="footer-link" href="Press.html">Press Kit</a>
+</div>
+</div>
+</footer>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', () => {
+                const isOpen = navLinks.classList.contains('is-open');
+                if (isOpen) {
+                    navLinks.classList.remove('is-open');
+                    menuToggle.classList.remove('is-active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                } else {
+                    navLinks.classList.add('is-open');
+                    menuToggle.classList.add('is-active');
+                    menuToggle.setAttribute('aria-expanded', 'true');
+                }
+            });
+        }
+    });
+</script>
+</body></html>

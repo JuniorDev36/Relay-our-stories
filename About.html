@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About - Relay Our Stories</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --color-primary: #75AADB;
+            --color-primary-dark: #28628f;
+            --color-charcoal: #1a1c1c;
+            --color-charcoal-light: #41474f;
+            --color-white: #ffffff;
+            --color-surface: #f9f9f9;
+            --color-surface-dim: #f3f3f3;
+            --color-border: #e2e2e2;
+            
+            --font-headline: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Manrope', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-charcoal);
+            background-color: var(--color-surface);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-headline);
+            color: var(--color-charcoal);
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        .site-header {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .site-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-headline);
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--color-charcoal);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-family: var(--font-headline);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--color-charcoal-light);
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-link.active {
+            color: var(--color-primary-dark);
+            border-bottom: 2px solid var(--color-primary-dark);
+            padding-bottom: 4px;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .nav-icons .material-symbols-outlined {
+            color: var(--color-charcoal-light);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .nav-icons .material-symbols-outlined:hover {
+            color: var(--color-primary);
+        }
+
+        /* Mobile Menu */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .menu-toggle .material-symbols-outlined {
+            font-size: 2rem;
+            color: var(--color-charcoal);
+        }
+
+        .mobile-menu-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            z-index: 999;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .mobile-menu-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .mobile-menu-overlay .nav-link {
+            font-size: 1.5rem;
+            color: var(--color-charcoal);
+        }
+
+        /* Main Content */
+        main {
+            padding-top: 80px;
+        }
+
+        /* Mission Hero */
+        .mission-hero {
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem;
+            background-color: var(--color-surface);
+        }
+
+        .mission-hero .hero-text {
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--color-charcoal-light);
+            max-width: 800px;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 6rem 2rem;
+            background-color: var(--color-surface-dim);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-content p {
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--color-charcoal);
+            margin-bottom: 3rem;
+            line-height: 1.5;
+        }
+
+        .about-divider {
+            height: 2px;
+            width: 80px;
+            background-color: var(--color-primary);
+        }
+
+        /* Purpose Section */
+        .purpose-section {
+            padding: 6rem 2rem;
+            background-color: var(--color-surface);
+        }
+
+        .purpose-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .card {
+            background-color: var(--color-white);
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid var(--color-border);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .purpose-main {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .purpose-main h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .purpose-main p {
+            font-size: 1.125rem;
+            color: var(--color-charcoal-light);
+            max-width: 600px;
+        }
+
+        .purpose-side {
+            background-color: var(--color-primary-dark);
+            color: var(--color-white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .purpose-side .material-symbols-outlined {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--color-primary);
+        }
+
+        .purpose-side h3 {
+            color: var(--color-white);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .purpose-side p {
+            color: #cee5ff;
+            font-size: 1rem;
+        }
+
+        /* Canvas Section */
+        .canvas-header {
+            font-size: 1.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .category-card {
+            background-color: var(--color-white);
+            border-radius: 12px;
+            padding: 2rem;
+            border: 1px solid var(--color-border);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-card .material-symbols-outlined {
+            color: var(--color-primary-dark);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-card h4 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            font-size: 0.95rem;
+            color: var(--color-charcoal-light);
+        }
+
+        .category-grid-wide {
+            grid-column: span 3;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* Vision Section */
+        .vision-section {
+            padding: 6rem 2rem;
+            background-color: var(--color-surface-dim);
+            text-align: center;
+        }
+
+        .vision-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .vision-section > p {
+            font-size: 1.25rem;
+            color: var(--color-charcoal-light);
+            max-width: 700px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .cta-box {
+            background-color: var(--color-white);
+            padding: 4rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--color-border);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-box h3 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 6px;
+            font-family: var(--font-headline);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--color-primary-dark);
+            color: var(--color-white);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-primary);
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-primary-dark);
+            border: 1px solid var(--color-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-surface);
+            transform: scale(1.02);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--color-white);
+            padding: 3rem 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .site-footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-headline);
+            font-weight: 700;
+            color: var(--color-charcoal);
+        }
+
+        .footer-copy {
+            color: var(--color-charcoal-light);
+            font-size: 0.875rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--color-charcoal-light);
+            font-size: 0.875rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--color-primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .nav-icons {
+                display: none;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .purpose-grid {
+                grid-template-columns: 1fr;
+            }
+            .category-grid, .category-grid-wide {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mission-hero .hero-text {
+                font-size: 2rem;
+            }
+            .about-content p {
+                font-size: 1.5rem;
+            }
+            .button-group {
+                flex-direction: column;
+            }
+            .site-footer .container {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<header class="site-header">
+<div class="container">
+<div class="logo">Relay Our Stories</div>
+<nav class="nav-links">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link" href="stories.html">Stories</a>
+<a class="nav-link" href="creativity.html">Creativity</a>
+<a class="nav-link" href="Innovation.html">Innovation</a>
+<a class="nav-link" href="athletics.html">Athletics</a>
+<a class="nav-link active" href="About.html">About</a>
+<a class="nav-link" href="Contact.html">Contact</a>
+</nav>
+<button class="menu-toggle" id="menuToggle">
+<span class="material-symbols-outlined" id="menuIcon">menu</span>
+</button>
+</div>
+</header>
+<!-- Mobile Menu Overlay -->
+<div class="mobile-menu-overlay" id="mobileMenu">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link" href="stories.html">Stories</a>
+<a class="nav-link" href="creativity.html">Creativity</a>
+<a class="nav-link" href="Innovation.html">Innovation</a>
+<a class="nav-link" href="athletics.html">Athletics</a>
+<a class="nav-link active" href="About.html">About</a>
+<a class="nav-link" href="Contact.html">Contact</a>
+</div>
+<main>
+<section class="mission-hero">
+<div class="container">
+<h1 class="hero-text">
+                    A youth-driven digital platform sharing Botswana’s story with the world.
+                </h1>
+</div>
+</section>
+<section class="about-section">
+<div class="container about-content">
+<p>
+                    We are amplifying youth voices and showcasing real stories across sectors. Our mission is to capture the digital pulse of Botswana, revealing a nation defined not just by its landscapes, but by its brilliant minds, relentless creators, and bold innovators.
+                </p>
+<div class="about-divider"></div>
+</div>
+</section>
+<section class="purpose-section">
+<div class="container">
+<div class="purpose-grid">
+<div class="card purpose-main">
+<h2>Why It Exists</h2>
+<p>
+                            Beyond stereotypes, we seek authenticity. Relay Our Stories exists to provide a curated, high-end digital canvas where the true narrative of modern Botswana is painted by those who live it. It is an editorial space dedicated to the people shaping our future.
+                        </p>
+</div>
+<div class="card purpose-side">
+<span class="material-symbols-outlined">public</span>
+<h3>A Global Moment</h3>
+<p>
+                            Born alongside the World Athletics Relays, this platform ensures our national visibility extends far beyond the track, spotlighting excellence in all arenas.
+                        </p>
+</div>
+</div>
+<h3 class="canvas-header">The Canvas</h3>
+<div class="category-grid">
+<div class="category-card">
+<span class="material-symbols-outlined">palette</span>
+<h4>Culture &amp; Creativity</h4>
+<p>Artists, musicians, and designers redefining tradition.</p>
+</div>
+<div class="category-card">
+<span class="material-symbols-outlined">lightbulb</span>
+<h4>Innovation</h4>
+<p>Tech pioneers and entrepreneurs building the future.</p>
+</div>
+<div class="category-card">
+<span class="material-symbols-outlined">directions_run</span>
+<h4>Athletics</h4>
+<p>Champions pushing limits and inspiring greatness.</p>
+</div>
+</div>
+<div class="category-grid-wide">
+<div class="category-card">
+<span class="material-symbols-outlined">eco</span>
+<h4>Agriculture &amp; Industry</h4>
+<p>Modernizing the roots of our economy through sustainable practices.</p>
+</div>
+<div class="category-card">
+<span class="material-symbols-outlined">campaign</span>
+<h4>For Creators</h4>
+<p>A dedicated stage for young storytellers to amplify their work and connect.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="vision-section">
+<div class="container">
+<h2>Our Vision</h2>
+<p>
+            Our Vision
+
+To build a lasting digital platform where Botswana’s stories are continuously shared, discovered, and valued on a global stage.
+
+Relay Our Stories is not limited to a single campaign or moment. It is designed to evolve into a long-term storytelling infrastructure—one that empowers creators, documents national progress, and reflects the true depth of Botswana’s identity.
+
+We envision a future where Botswana is not only seen, but understood—through the voices of its youth, the strength of its industries, and the creativity of its people.
+
+By connecting local stories to global audiences, the platform aims to position Botswana as a modern, innovative, and culturally rich nation driven by its own narrative.
+
+                </p>
+<div class="cta-box">
+<h3>Be Part of the Story</h3>
+<div class="button-group">
+<button class="btn btn-primary">Explore Stories</button>
+<button class="btn btn-secondary">Explore Categories</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="container">
+<div class="footer-logo">Relay Our Stories</div>
+<div class="footer-copy">© 2026 Relay Our Stories. Botswana's Creative Pulse.</div>
+<div class="footer-links">
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+<a href="#">Archive</a>
+</div>
+</div>
+</footer>
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuIcon = document.getElementById('menuIcon');
+
+    menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('active');
+        if (mobileMenu.classList.contains('active')) {
+            menuIcon.textContent = 'close';
+            document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+        } else {
+            menuIcon.textContent = 'menu';
+            document.body.style.overflow = '';
+        }
+    });
+</script>
+</body></html>

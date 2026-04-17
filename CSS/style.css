@@ -1,0 +1,210 @@
+/* =========================
+   RESET / BASE
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  background-color: #f9f9f9;
+  color: #1a1c1c;
+}
+
+/* =========================
+   VARIABLES (FROM TAILWIND CONFIG)
+========================= */
+:root {
+  --primary: #28628f;
+  --primary-light: #75aadb;
+  --background: #f9f9f9;
+  --surface: #ffffff;
+  --text-main: #1a1c1c;
+  --text-muted: #41474f;
+  --border: #c1c7d0;
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+.headline-font {
+  font-family: "Plus Jakarta Sans", sans-serif;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-white {
+  color: #fff;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* =========================
+   LAYOUT SYSTEM (REPLACING FLEX/GRID)
+========================= */
+.flex {
+  display: flex;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid {
+  display: grid;
+  gap: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 24px;
+}
+
+/* =========================
+   SPACING (REPLACING px-6, py-4 etc)
+========================= */
+.p-4 { padding: 16px; }
+.p-6 { padding: 24px; }
+.p-8 { padding: 32px; }
+
+.mt-4 { margin-top: 16px; }
+.mb-6 { margin-bottom: 24px; }
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 80px;
+  backdrop-filter: blur(12px);
+  background: rgba(255,255,255,0.7);
+  z-index: 1000;
+  border-bottom: 1px solid #eee;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #666;
+  font-weight: bold;
+  margin-right: 20px;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+.hero {
+  position: relative;
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  color: white;
+}
+
+.hero img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0,0,0,0.9), transparent);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  padding: 14px 28px;
+  border-radius: 8px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #28628F, #75AADB);
+  color: white;
+}
+
+.btn-outline {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+}
+
+/* =========================
+   CARDS
+========================= */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.shadow {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+/* =========================
+   VIDEO SECTION
+========================= */
+.video-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.video-overlay {
+  position: absolute;
+  bottom: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+  color: white;
+}
+
+/* =========================
+   FOOTER
+========================= */
+.footer {
+  background: #f3f3f3;
+  padding: 40px 20px;
+}
+
+.footer a {
+  text-decoration: none;
+  color: #666;
+}
+
+.footer a:hover {
+  color: var(--primary);
+}

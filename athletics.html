@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Athletics - Relay Our Stories</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* CSS Variables for Botswana-inspired palette and Typography */
+        :root {
+            /* Colors */
+            --primary-blue: #28628f;
+            --primary-blue-light: #75aadb;
+            --primary-blue-gradient: linear-gradient(135deg, var(--primary-blue), var(--primary-blue-light));
+            --charcoal: #1a1c1c;
+            --charcoal-light: #41474f;
+            --white: #ffffff;
+            --off-white: #f9f9f9;
+            --gray-light: #eeeeee;
+            --gray-border: #e2e2e2;
+            
+            /* Typography */
+            --font-headline: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Manrope', sans-serif;
+            
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 6rem;
+            
+            /* Max Width */
+            --max-width: 1200px;
+        }
+
+        /* Base Reset & Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--charcoal);
+            background-color: var(--off-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+            border: none;
+            background: none;
+        }
+
+        /* Typography Utilities */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-headline);
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--charcoal);
+        }
+
+        .section-label {
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary-blue);
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+            display: block;
+        }
+
+        /* Layout Container */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-md);
+        }
+
+        /* Navigation */
+        .main-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--gray-border);
+            font-family: var(--font-headline);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem var(--spacing-md);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .nav-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--charcoal);
+            position: relative;
+            z-index: 2000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--charcoal-light);
+            font-weight: 500;
+            transition: color 0.2s ease, transform 0.2s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+            transform: scale(1.05);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+        
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--primary-blue);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            position: relative;
+            z-index: 2000;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue-gradient);
+            color: var(--white);
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(40, 98, 143, 0.2);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--gray-border);
+            color: var(--primary-blue);
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(40, 98, 143, 0.05);
+        }
+
+        /* Hamburger Menu & Mobile Overlay */
+        .hamburger-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--charcoal);
+            padding: 0.5rem;
+            cursor: pointer;
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hamburger-btn .material-symbols-outlined {
+            font-size: 2rem;
+        }
+
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100vh;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .mobile-nav-overlay.active {
+            transform: translateX(0);
+        }
+
+        .mobile-nav-overlay a {
+            font-size: 1.5rem;
+            font-family: var(--font-headline);
+            font-weight: 600;
+            color: var(--charcoal-light);
+            transition: color 0.2s ease;
+        }
+
+        .mobile-nav-overlay a:hover {
+            color: var(--primary-blue);
+        }
+
+        .mobile-nav-overlay a.active {
+            color: var(--primary-blue);
+        }
+
+        @media (max-width: 1023px) {
+            .hamburger-btn {
+                display: flex;
+            }
+        }
+
+        /* Main Content Offset */
+        main {
+            padding-top: 5rem; /* Account for fixed nav */
+        }
+
+        /* Athletics Hero Section */
+        .athletics-hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background-color: var(--gray-light);
+            padding: var(--spacing-xl) var(--spacing-md);
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .hero-background img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.4;
+            mix-blend-mode: overlay;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, var(--off-white), rgba(249, 249, 249, 0.8), transparent);
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 3;
+            max-width: 800px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 5vw, 4.5rem);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .text-gradient {
+            background: var(--primary-blue-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--charcoal-light);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* Context Section */
+        .context-section {
+            padding: var(--spacing-xl) 0;
+            background-color: var(--off-white);
+        }
+
+        .context-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .context-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .context-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .context-text p {
+            font-size: 1.125rem;
+            color: var(--charcoal-light);
+        }
+
+        .legacy-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(26, 28, 28, 0.04);
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .legacy-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .legacy-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(117, 170, 219, 0.1), transparent);
+            z-index: 0;
+        }
+
+        .legacy-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .legacy-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .legacy-list {
+            list-style: none;
+        }
+
+        .legacy-list li {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: var(--charcoal-light);
+            font-size: 1.125rem;
+        }
+        
+        .legacy-list li:last-child {
+            margin-bottom: 0;
+        }
+
+        .legacy-list .material-symbols-outlined {
+            color: var(--primary-blue);
+        }
+
+        /* Featured Athlete Section */
+        .featured-athlete {
+            padding: var(--spacing-xl) 0;
+            background-color: var(--gray-light);
+        }
+
+        .athlete-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(26, 28, 28, 0.04);
+            transition: transform 0.5s ease;
+        }
+
+        .athlete-card:hover {
+            transform: translateY(-10px);
+        }
+
+        @media (min-width: 992px) {
+            .athlete-card {
+                flex-direction: row;
+            }
+        }
+
+        .athlete-image {
+            position: relative;
+            flex: 1;
+            min-height: 400px;
+        }
+
+        .athlete-image img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .athlete-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(40, 98, 143, 0.1);
+            mix-blend-mode: multiply;
+        }
+
+        .athlete-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 64px;
+            height: 64px;
+            background-color: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .athlete-card:hover .athlete-play-btn {
+            opacity: 1;
+        }
+
+        .athlete-play-btn:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .athlete-info {
+            flex: 1;
+            padding: var(--spacing-xl);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .athlete-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .athlete-info p {
+            font-size: 1.125rem;
+            color: var(--charcoal-light);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        /* Historic Milestone Section */
+        .historic-milestone {
+            padding: var(--spacing-xl) 0;
+            background-color: var(--off-white);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .historic-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: var(--spacing-lg);
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .historic-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .historic-content {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 12px;
+            position: relative;
+            border: 1px solid var(--gray-border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.02);
+        }
+
+        .historic-content h2 {
+            font-size: clamp(2.5rem, 4vw, 3rem);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .historic-content p {
+            font-size: 1.125rem;
+            color: var(--charcoal-light);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .medal-time-badge {
+            display: inline-block;
+            background-color: var(--gray-light);
+            padding: 1.5rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 1rem;
+            border-left: 4px solid var(--primary-blue);
+        }
+
+        .medal-time-badge .time {
+            font-family: var(--font-headline);
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            display: block;
+            line-height: 1;
+        }
+
+        .medal-time-badge .label {
+            font-family: var(--font-body);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--charcoal-light);
+            margin-top: 0.5rem;
+            display: block;
+            font-weight: 600;
+        }
+
+        .historic-image-wrapper {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(26, 28, 28, 0.08);
+            aspect-ratio: 4/3;
+        }
+
+        .historic-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .historic-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(40, 98, 143, 0.05);
+            mix-blend-mode: overlay;
+        }
+
+        /* Decorative Blurs */
+        .blur-circle {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 0;
+        }
+
+        .blur-circle.small {
+            width: 100px;
+            height: 100px;
+            background-color: rgba(40, 98, 143, 0.1);
+            top: -20px;
+            left: -20px;
+        }
+
+        .blur-circle.large {
+            width: 300px;
+            height: 300px;
+            background-color: rgba(117, 170, 219, 0.3);
+            bottom: -50px;
+            right: -50px;
+        }
+
+        /* Momentum Section */
+        .momentum-section {
+            padding: var(--spacing-xl) var(--spacing-md);
+            background: var(--primary-blue-gradient);
+            color: var(--white);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .momentum-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .momentum-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .momentum-icon {
+            font-size: 3rem;
+            margin-bottom: var(--spacing-md);
+            opacity: 0.8;
+        }
+
+        .momentum-content h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--white);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .momentum-content p {
+            font-size: 1.25rem;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--white);
+            padding: var(--spacing-lg) var(--spacing-md);
+            border-top: 1px solid var(--gray-border);
+            font-size: 0.875rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-container {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .footer-logo {
+            font-weight: 900;
+            font-size: 1.125rem;
+            color: var(--charcoal);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-links a {
+            color: var(--charcoal-light);
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        .footer-copyright {
+            color: var(--charcoal-light);
+        }
+        
+        /* Utility */
+        .hidden-mobile {
+            display: none;
+        }
+        @media (min-width: 1024px) {
+            .hidden-mobile {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Main Navigation -->
+<nav class="main-nav">
+<div class="nav-container">
+<div class="nav-logo">
+                Relay Our Stories
+            </div>
+<div class="nav-links hidden-mobile">
+<a href="index.html">Home</a>
+<a href="stories.html">Stories</a>
+<a href="creativity.html">Creativity</a>
+<a href="Innovation.html">Innovation</a>
+<a class="active" href="athletics.html">Athletics</a>
+<a href="About.html">About</a>
+<a href="Contact.html">Contact</a>
+</div>
+<div class="nav-actions">
+<button class="hamburger-btn" id="hamburgerBtn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<!-- Mobile Navigation Overlay -->
+<div class="mobile-nav-overlay" id="mobileNav">
+<a href="index.html">Home</a>
+<a href="stories.html">Stories</a>
+<a href="creativity.html">Creativity</a>
+<a href="Innovation.html">Innovation</a>
+<a class="active" href="athletics.html">Athletics</a>
+<a href="About.html">About</a>
+<a href="Contact.html">Contact</a>
+</div>
+<main>
+<!-- Athletics Hero Section -->
+<section class="athletics-hero">
+<div class="hero-background">
+<!-- User can replace src with local hero background image -->
+<img alt="Athletes running on track blur" src="assets/images/backone.png"/>
+<div class="hero-overlay"></div>
+</div>
+<div class="hero-content">
+<h1 class="hero-title">
+                    Athletics &amp; The <span class="text-gradient">Relay Movement</span>
+</h1>
+<p class="hero-description">
+                    Botswana’s journey of speed, endurance, and national pride on the global stage. Experience the heartbeat of our champions.
+                </p>
+<button class="btn-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                    Watch Stories
+                </button>
+</div>
+</section>
+<!-- Event Context Section -->
+<section class="context-section">
+<div class="container context-grid">
+<div class="context-text">
+<span class="section-label">The Global Stage</span>
+<h2>More Than Just A Race. A Statement of Identity.</h2>
+<p>
+                        The World Athletics Relays aren't just about passing the baton; they are a metaphor for our nation's progress. Every sprint, every handover, echoes the collaborative spirit and relentless drive of Botswana. We run to show the world who we are.
+                    </p>
+</div>
+<div class="legacy-card">
+<div class="legacy-content">
+<h3>Botswana's Legacy</h3>
+<ul class="legacy-list">
+<li>
+<span class="material-symbols-outlined">verified</span>
+<span>Consistent podium finishes in global relays.</span>
+</li>
+<li>
+<span class="material-symbols-outlined">group</span>
+<span>A unified team reflecting national unity.</span>
+</li>
+<li>
+<span class="material-symbols-outlined">trending_up</span>
+<span>Inspiring the next generation of athletes.</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Athlete Section -->
+<section class="featured-athlete">
+<div class="container">
+<span class="section-label" style="margin-bottom: 2rem;">Featured Story</span>
+<article class="athlete-card">
+<div class="athlete-image">
+<!-- REPLACE: Swap src with local image for Letsile Tebogo -->
+<img alt="Letsile Tebogo starting blocks" src="assets/images/tebogo.jpeg"/>
+<div class="athlete-image-overlay"></div>
+<button class="athlete-play-btn">
+<span class="material-symbols-outlined" style="font-size: 2rem; font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+<div class="athlete-info">
+<h3>Letsile Tebogo</h3>
+<p>
+                            The Son of the Soil: Letsile Tebogo, Botswana’s Golden SpeedIf there is one name that makes every Motswana’s chest swell with pride, it is Letsile Tebogo. At just 22 years old, he has become more than just a sprinter; he is our "National Treasure," a young man who carries the weight of a nation’s dreams with the calmest smile on the track
+                        </p>
+<button class="btn-secondary" style="align-self: flex-start;">
+                            Watch Story
+                        </button>
+</div>
+</article>
+</div>
+</section>
+<!-- Historic Milestone Section (Tokyo 2025) -->
+<section class="historic-milestone">
+<div class="container historic-grid">
+<div class="historic-content">
+<div class="blur-circle small"></div>
+<span class="section-label">Historic Milestone</span>
+<h2>
+                        Tokyo 2025: <br/><span class="text-gradient">African History Made</span>
+</h2>
+<p>
+                        Botswana made history by winning the Men's 4x400m relay gold at the 2025 World Athletics Championships in Tokyo with a time of 2:57.76. 
+                    </p>
+<p>
+                        The team, featuring Lee Eppie, Letsile Tebogo, Bayapo Ndori, and Collen Kebinatshipi, became the first African nation to win this title, beating the USA and South Africa.
+                    </p>
+<div class="medal-time-badge">
+<span class="time">2:57.76</span>
+<span class="label">Gold Medal Time</span>
+</div>
+</div>
+<div style="position: relative;">
+<div class="historic-image-wrapper">
+<!-- REPLACE: Swap src with local image for the relay squad celebration -->
+<img alt="Relay team celebrating victory" src="assets/images/boys.jpeg"/>
+<div class="historic-image-overlay"></div>
+</div>
+<div class="blur-circle large"></div>
+</div>
+</div>
+</section>
+<!-- Momentum Section -->
+<section class="momentum-section">
+<div class="momentum-pattern"></div>
+<div class="momentum-content">
+<span class="material-symbols-outlined momentum-icon">bolt</span>
+<h2>The Momentum of a Nation</h2>
+<p>
+                    Our youth are running towards a brighter future, fueled by national pride and visible on the global stage. We are not just participating; we are leading the charge.
+                </p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="site-footer">
+<div class="footer-container">
+<div class="footer-logo">
+                Relay Our Stories
+            </div>
+<div class="footer-links">
+<a href="#">Privacy Policy</a>
+<a href="#">Terms of Service</a>
+<a href="#">Archive</a>
+<a href="#">Careers</a>
+</div>
+<div class="footer-copyright">
+                © 2026 Relay Our Stories. The Digital Pulse of Botswana.
+            </div>
+</div>
+</footer>
+<script>
+    const hamburgerBtn = document.getElementById('hamburgerBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const menuIcon = hamburgerBtn.querySelector('.material-symbols-outlined');
+
+    hamburgerBtn.addEventListener('click', () => {
+        mobileNav.classList.toggle('active');
+        if (mobileNav.classList.contains('active')) {
+            menuIcon.textContent = 'close';
+        } else {
+            menuIcon.textContent = 'menu';
+        }
+    });
+</script>
+</body></html>

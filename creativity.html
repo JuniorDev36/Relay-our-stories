@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Creativity | Relay Our Stories</title>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<style>
+        /* CSS variables for colors */
+        :root {
+            --light-blue: #75AADB;
+            --white: #ffffff;
+            --charcoal: #1a1c1c;
+            --grey-light: #f3f3f3;
+            --grey-text: #526478;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-blur: blur(12px);
+        }
+
+        /* Base styles */
+        body {
+            background-color: #f9f9f9;
+            color: var(--charcoal);
+            font-family: 'Manrope', sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Typography */
+        .h1-title {
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #28628f 0%, var(--light-blue) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Header */
+        .site-header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 50;
+            background-color: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+        }
+
+        .site-logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #526478;
+            transition: color 0.2s;
+            padding-bottom: 0.25rem;
+        }
+
+        .nav-link:hover {
+            color: var(--charcoal);
+        }
+
+        .nav-link.active {
+            color: var(--light-blue);
+            font-weight: 600;
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .search-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #526478;
+        }
+
+        .contact-link {
+            color: var(--light-blue);
+            font-weight: 600;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--charcoal);
+            padding: 0.25rem;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex-grow: 1;
+            padding-top: 8rem;
+            padding-bottom: 6rem;
+        }
+
+        /* Hero Section */
+        .creative-hero {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            margin-bottom: 5rem;
+            display: grid;
+            grid-template-columns: 7fr 5fr;
+            gap: 2rem;
+            align-items: end;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--grey-text);
+            line-height: 1.6;
+            padding-bottom: 1rem;
+        }
+
+        /* Featured Story */
+        .featured-story {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+            margin-bottom: 8rem;
+        }
+
+        .featured-card {
+            display: flex;
+            background-color: var(--white);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            gap: 2rem;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .featured-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .featured-img-wrap {
+            flex: 3;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            aspect-ratio: 16/9;
+        }
+
+        .featured-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .featured-content {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #28628f;
+        }
+
+        .featured-title {
+            font-size: 2.5rem;
+        }
+
+        .featured-desc {
+            font-size: 1.125rem;
+            color: var(--grey-text);
+        }
+
+        .btn-play {
+            background: linear-gradient(135deg, #28628f 0%, var(--light-blue) 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 0.5rem;
+            padding: 1rem 2rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+            align-self: flex-start;
+        }
+
+        .btn-play:hover {
+            transform: scale(1.02);
+        }
+
+        /* Grid Section */
+        .subculture-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 1.5rem;
+            background-color: var(--grey-light);
+            border-radius: 1.5rem;
+            margin-bottom: 6rem;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+            padding: 0 1rem;
+        }
+
+        .section-title {
+            font-size: 1.875rem;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            border-radius: 999px;
+            border: 1px solid rgba(0,0,0,0.1);
+            background: var(--white);
+            color: var(--grey-text);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: #28628f;
+            color: var(--white);
+            border-color: #28628f;
+        }
+
+        .creative-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        .story-card {
+            background: var(--white);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .story-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .story-card.large {
+            grid-column: span 2;
+            min-height: 400px;
+            position: relative;
+        }
+
+        .story-img-wrap {
+            aspect-ratio: 16/9;
+            overflow: hidden;
+        }
+
+        .large .story-img-wrap {
+            position: absolute;
+            inset: 0;
+            aspect-ratio: auto;
+        }
+
+        .story-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .story-card:hover .story-img {
+            transform: scale(1.05);
+        }
+
+        .large .img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), rgba(0,0,0,0.3), transparent);
+        }
+
+        .story-content {
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .large .story-content {
+            position: relative;
+            z-index: 10;
+            justify-content: flex-end;
+            color: var(--white);
+            padding: 2rem;
+        }
+
+        .story-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #28628f;
+            margin-bottom: 0.5rem;
+        }
+
+        .large .story-label {
+            color: var(--white);
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            align-self: flex-start;
+        }
+
+        .story-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .large .story-title {
+            font-size: 1.875rem;
+        }
+
+        .story-excerpt {
+            font-size: 0.875rem;
+            color: var(--grey-text);
+        }
+
+        .large .story-excerpt {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .load-more-wrap {
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .btn-load-more {
+            background: transparent;
+            color: #28628f;
+            border: 1px solid rgba(0,0,0,0.2);
+            padding: 0.75rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-load-more:hover {
+            background: rgba(0,0,0,0.05);
+        }
+
+        /* Footer */
+        .site-footer {
+            background-color: var(--white);
+            border-top: 1px solid rgba(0,0,0,0.1);
+            padding: 2.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.875rem;
+        }
+
+        .footer-logo {
+            font-weight: 700;
+            font-size: 1.125rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-link {
+            color: var(--grey-text);
+        }
+
+        .footer-link:hover {
+            color: var(--light-blue);
+        }
+
+        .footer-copy {
+            color: var(--grey-text);
+        }
+
+        @media (max-width: 1023px) {
+            .mobile-menu-btn {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                order: 3;
+            }
+            .header-container {
+                flex-wrap: wrap;
+            }
+            .header-actions {
+                margin-left: auto;
+                margin-right: 1rem;
+                order: 2;
+            }
+            .main-nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                margin-top: 1rem;
+                padding-top: 1rem;
+                border-top: 1px solid rgba(0,0,0,0.1);
+                order: 4;
+            }
+            .main-nav.show {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .creative-hero { grid-template-columns: 1fr; }
+            .h1-title { font-size: 3.5rem; }
+            .featured-card { flex-direction: column; }
+            .section-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+            .creative-grid { grid-template-columns: 1fr; }
+            .story-card.large { grid-column: auto; }
+            .site-footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+<header class="site-header">
+<div class="header-container">
+<a class="site-logo" href="index.html">Relay Our Stories</a>
+<nav class="main-nav" id="main-nav">
+<a class="nav-link" href="index.html">Home</a>
+<a class="nav-link" href="stories.html">Stories</a>
+<a aria-current="page" class="nav-link active" href="creativity.html">Creativity</a>
+<a class="nav-link" href="Innovation.html">Innovation</a>
+<a class="nav-link" href="athletics.html">Athletics</a>
+<a class="nav-link" href="About.html">About</a>
+</nav>
+<div class="header-actions">
+<a class="contact-link" href="Contact.html">Contact</a>
+</div>
+<button aria-label="Toggle Menu" class="mobile-menu-btn" id="mobile-menu-btn">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<main class="main-content">
+<section class="creative-hero">
+<div>
+<h1 class="h1-title">
+                    The Pulse of <br/>
+<span class="gradient-text">Creativity</span>
+</h1>
+</div>
+<div>
+<p class="hero-desc">
+                    Exploring the vibrant artistic expressions shaping Botswana’s modern identity. From digital canvases to rhythmic soundscapes.
+                </p>
+</div>
+</section>
+<section class="featured-story">
+<article class="featured-card">
+<div class="featured-img-wrap">
+<img alt="Featured creativity image" class="featured-img" src="assets/images/cool.png"/>
+</div>
+<div class="featured-content">
+<span class="label">Featured Artist</span>
+<h2 class="featured-title">Weaving Digital Narratives</h2>
+<p class="featured-desc">Meet Thabo 'Neo' Mosweu, a digital artist redefining traditional Botswana motifs through immersive 3D landscapes and augmented reality.</p>
+<button class="btn-play">
+<span class="material-symbols-outlined">play_circle</span> Watch Story
+                    </button>
+</div>
+</article>
+</section>
+<section class="subculture-section">
+<div class="section-header">
+<h3 class="section-title">Explore Subcultures</h3>
+<div class="filter-group" id="filter-container">
+<button class="filter-btn active" data-filter="all">All</button>
+<button class="filter-btn" data-filter="visual-art">Visual Art</button>
+<button class="filter-btn" data-filter="music">Music</button>
+<button class="filter-btn" data-filter="fashion">Fashion</button>
+<button class="filter-btn" data-filter="film">Film</button>
+</div>
+</div>
+<div class="creative-grid" id="story-grid">
+<article class="story-card large" data-category="music">
+<div class="story-img-wrap">
+<img alt="Music story" class="story-img" src="assets/images/dj.png"/>
+<div class="img-overlay"></div>
+</div>
+<div class="story-content">
+<span class="story-label">Music</span>
+<h4 class="story-title">The Gaborone Sound: Amapiano Meets Afro-Tech</h4>
+<p class="story-excerpt">How local producers are blending regional sounds with global electronic beats to create a new movement.</p>
+</div>
+</article>
+<article class="story-card" data-category="fashion">
+<div class="story-img-wrap">
+<img alt="Fashion story" class="story-img" src="assets/images/jacket.png"/>
+</div>
+<div class="story-content">
+<div>
+<span class="story-label">Fashion</span>
+<h4 class="story-title">Streetwear from the Sands</h4>
+</div>
+<p class="story-excerpt">Designer Lesego's new collection debuts.</p>
+</div>
+</article>
+<article class="story-card" data-category="visual-art">
+<div class="story-img-wrap">
+<img alt="Photography story" class="story-img" src="assets/images/photo.png"/>
+</div>
+<div class="story-content">
+<span class="story-label">Photography</span>
+<h4 class="story-title">Capturing the Kalahari Spirit</h4>
+</div>
+</article>
+<article class="story-card" data-category="film">
+<div class="story-img-wrap">
+<img alt="Film story" class="story-img" src="assets/images/yeahai.png"/>
+</div>
+<div class="story-content">
+<span class="story-label">Film</span>
+<h4 class="story-title">New Voices in Cinema</h4>
+</div>
+</article>
+<article class="story-card" data-category="visual-art">
+<div class="story-img-wrap">
+<img alt="Art story" class="story-img" src="assets/images/pres.jpeg"/>
+</div>
+<div class="story-content">
+<span class="story-label">Visual Art</span>
+<h4 class="story-title">The Canvas Revolution</h4>
+</div>
+</article>
+</div>
+<div class="load-more-wrap">
+<button class="btn-load-more" id="load-more-btn">Load More Stories</button>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="footer-logo">Relay Our Stories</div>
+<div class="footer-links">
+<a class="footer-link" href="#">Privacy</a>
+<a class="footer-link" href="#">Terms</a>
+<a class="footer-link" href="#">Archive</a>
+<a class="footer-link" href="#">Submit Story</a>
+</div>
+<div class="footer-copy">© 2026 Relay Our Stories. Botswana's Digital Pulse.</div>
+</footer>
+<script>
+        // Vanilla JS for filtering
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterContainer = document.getElementById('filter-container');
+            const filterBtns = filterContainer.querySelectorAll('.filter-btn');
+            const storyCards = document.querySelectorAll('.story-card');
+            const loadMoreBtn = document.getElementById('load-more-btn');
+
+            // Mobile Menu
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mainNav = document.getElementById('main-nav');
+            
+            if(mobileMenuBtn && mainNav) {
+                mobileMenuBtn.addEventListener('click', () => {
+                    mainNav.classList.toggle('show');
+                });
+            }
+
+            // Filtering logic
+            filterContainer.addEventListener('click', (e) => {
+                if (e.target.classList.contains('filter-btn')) {
+                    // Update active button state
+                    filterBtns.forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    const filterValue = e.target.getAttribute('data-filter');
+
+                    storyCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'flex'; // Or whatever display type it should have
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                }
+            });
+
+            // Mock Load More logic
+            if(loadMoreBtn) {
+                loadMoreBtn.addEventListener('click', () => {
+                    const originalText = loadMoreBtn.textContent;
+                    loadMoreBtn.textContent = 'Loading...';
+                    loadMoreBtn.disabled = true;
+                    
+                    setTimeout(() => {
+                        loadMoreBtn.textContent = originalText;
+                        loadMoreBtn.disabled = false;
+                        // In a real app, you would append new cards to #story-grid here
+                        alert('More stories loaded! (Mock functionality)');
+                    }, 1000);
+                });
+            }
+        });
+    </script>
+</body></html>
