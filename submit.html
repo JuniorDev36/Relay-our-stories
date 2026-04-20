@@ -8,198 +8,630 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          "colors": {
-                  "outline": "#71787f",
-                  "on-primary": "#ffffff",
-                  "secondary-fixed-dim": "#b5c9df",
-                  "primary-fixed-dim": "#97ccfe",
-                  "on-secondary-fixed": "#081d2e",
-                  "surface-tint": "#28628f",
-                  "on-tertiary-fixed-variant": "#624000",
-                  "on-background": "#1a1c1c",
-                  "inverse-surface": "#2f3131",
-                  "surface-container-highest": "#e2e2e2",
-                  "on-secondary-fixed-variant": "#36495b",
-                  "background": "#f9f9f9",
-                  "surface-variant": "#e2e2e2",
-                  "primary": "#28628f",
-                  "on-error-container": "#93000a",
-                  "surface": "#f9f9f9",
-                  "primary-fixed": "#cee5ff",
-                  "surface-bright": "#f9f9f9",
-                  "outline-variant": "#c1c7d0",
-                  "inverse-on-surface": "#f0f1f1",
-                  "on-tertiary-fixed": "#291800",
-                  "on-secondary-container": "#526478",
-                  "on-surface": "#1a1c1c",
-                  "on-primary-fixed": "#001d32",
-                  "on-surface-variant": "#41474f",
-                  "on-primary-fixed-variant": "#004a75",
-                  "surface-container-high": "#e8e8e8",
-                  "on-primary-container": "#003e63",
-                  "on-tertiary-container": "#523500",
-                  "inverse-primary": "#97ccfe",
-                  "secondary": "#4d6073",
-                  "surface-container-lowest": "#ffffff",
-                  "surface-container": "#eeeeee",
-                  "on-tertiary": "#ffffff",
-                  "error-container": "#ffdad6",
-                  "secondary-fixed": "#d1e5fb",
-                  "surface-dim": "#dadada",
-                  "surface-container-low": "#f3f3f3",
-                  "tertiary-container": "#d19b4b",
-                  "primary-container": "#75aadb",
-                  "on-error": "#ffffff",
-                  "tertiary-fixed": "#ffddb3",
-                  "secondary-container": "#cee2f8",
-                  "tertiary-fixed-dim": "#f6bc69",
-                  "tertiary": "#815606",
-                  "on-secondary": "#ffffff",
-                  "error": "#ba1a1a"
-          },
-          "borderRadius": {
-                  "DEFAULT": "0.125rem",
-                  "lg": "0.25rem",
-                  "xl": "0.5rem",
-                  "full": "0.75rem"
-          },
-          "spacing": {},
-          "fontFamily": {
-                  "headline": [
-                          "Plus Jakarta Sans"
-                  ],
-                  "body": [
-                          "Manrope"
-                  ],
-                  "label": [
-                          "Manrope"
-                  ]
-          }
-        },
-      },
-    }
-  </script>
 <style>
+    :root {
+      --primary: #28628f;
+      --primary-container: #75aadb;
+      --primary-light: #cee5ff;
+      --bg-color: #f9f9f9;
+      --surface-color: #ffffff;
+      --text-main: #1a1c1c;
+      --text-muted: #41474f;
+      --text-lighter: #71787f;
+      --border-color: #c1c7d0;
+      --border-light: #e8e8e8;
+      --font-headline: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Manrope', sans-serif;
+      --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 40px rgba(26, 28, 28, 0.02);
+      --shadow-btn: 0 10px 25px rgba(40, 98, 143, 0.3);
+      --radius-sm: 0.25rem;
+      --radius-md: 0.5rem;
+      --radius-lg: 0.75rem;
+      --radius-xl: 1rem;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
-      background-color: theme('colors.background');
-      color: theme('colors.on-background');
+      font-family: var(--font-body);
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
       background-image: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.03"/%3E%3C/svg%3E');
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .header-desktop {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 50;
+      background-color: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(226, 226, 226, 0.5);
+      box-shadow: 0 20px 40px rgba(26, 28, 28, 0.04);
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .header-desktop {
+        display: block;
+      }
+    }
+
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      padding: 1rem 2rem;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      color: #0f172a;
+      font-family: var(--font-headline);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .cancel-link {
+      color: #475569;
+      font-weight: 500;
+      font-size: 0.875rem;
+      transition: color 0.3s;
+    }
+
+    .cancel-link:hover {
+      color: #0ea5e9;
+    }
+
+    .header-mobile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.5rem;
+      background-color: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(193, 199, 208, 0.15);
+    }
+
+    @media (min-width: 768px) {
+      .header-mobile {
+        display: none;
+      }
+    }
+
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 48rem;
+      margin: 0 auto;
+      padding: 4rem 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .main-content {
+        padding-top: 8rem;
+        padding-bottom: 8rem;
+      }
+    }
+
+    .hero-section {
+      margin-bottom: 4rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: 2.25rem;
+      letter-spacing: -0.025em;
+      color: var(--text-main);
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 3rem;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      max-width: 36rem;
+    }
+
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      margin-bottom: 4rem;
+    }
+
+    @media (min-width: 768px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-card {
+      background-color: var(--surface-color);
+      border-radius: var(--radius-xl);
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .step-card:hover .step-hover-bg {
+      opacity: 1;
+    }
+
+    .step-hover-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(to bottom right, rgba(40, 98, 143, 0.05), transparent);
+      opacity: 0;
+      transition: opacity 0.5s;
+    }
+
+    .step-number {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 50%;
+      background-color: #eeeeee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      font-family: var(--font-headline);
+      font-weight: 700;
+    }
+
+    .step-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.5rem;
+    }
+
+    .step-desc {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .guidelines-section {
+      margin-bottom: 4rem;
+      background-color: rgba(206, 229, 255, 0.2);
+      border-radius: var(--radius-xl);
+      padding: 2rem;
+      border: 1px solid rgba(40, 98, 143, 0.1);
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .guidelines-icon {
+      color: var(--primary);
+      margin-top: 0.25rem;
+    }
+
+    .guidelines-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      color: #003e63;
+      margin-bottom: 0.75rem;
+    }
+
+    .guidelines-list {
+      list-style: none;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .guidelines-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .guidelines-bullet {
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 50%;
+      background-color: rgba(40, 98, 143, 0.5);
+    }
+
+    .form-container {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .form-section {
+      background-color: var(--surface-color);
+      border-radius: 1rem;
+      padding: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 768px) {
+      .form-section {
+        padding: 2.5rem;
+      }
+    }
+
+    .section-header {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text-main);
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid rgba(193, 199, 208, 0.15);
+      padding-bottom: 1rem;
+    }
+
+    .section-icon {
+      color: var(--primary);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .form-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .col-span-2 {
+        grid-column: span 2;
+      }
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .input-label {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .input-field {
+      width: 100%;
+      background-color: transparent;
+      border: none;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 0.5rem 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .input-field::placeholder {
+      color: var(--text-lighter);
+    }
+
+    .input-field:focus {
+      border-bottom-color: var(--primary);
+    }
+
+    .input-textarea {
+      width: 100%;
+      background-color: #f3f3f3;
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(193, 199, 208, 0.3);
+      color: var(--text-main);
+      padding: 1rem;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      resize: none;
+      outline: none;
+      transition: box-shadow 0.3s;
+    }
+
+    .input-textarea::placeholder {
+      color: var(--text-lighter);
+    }
+
+    .input-textarea:focus {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .file-upload-zone {
+      border: 2px dashed rgba(193, 199, 208, 0.5);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      text-align: center;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .file-upload-zone:hover {
+      background-color: rgba(243, 243, 243, 0.5);
+    }
+
+    .file-upload-zone:hover .upload-icon {
+      color: var(--primary);
+    }
+
+    .upload-icon {
+      color: var(--text-lighter);
+      font-size: 1.875rem;
+      margin-bottom: 0.5rem;
+      transition: color 0.3s;
+    }
+
+    .upload-text {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .upload-text-highlight {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .submit-container {
+      padding-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .submit-button {
+      width: 100%;
+      padding: 1rem 3rem;
+      background: linear-gradient(to bottom right, var(--primary), var(--primary-container));
+      color: white;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      border: none;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-btn);
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    @media (min-width: 768px) {
+      .submit-button {
+        width: auto;
+      }
+    }
+
+    .submit-button:hover {
+      transform: scale(1.02);
+    }
+
+    .submit-button:active {
+      transform: scale(0.98);
+    }
+
+    .explore-section {
+      text-align: center;
+      margin-top: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(193, 199, 208, 0.15);
+      width: 100%;
+    }
+
+    .explore-text {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .explore-link {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      border: 1px solid rgba(193, 199, 208, 0.2);
+      border-radius: var(--radius-md);
+      color: var(--primary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      transition: background-color 0.3s;
+    }
+
+    .explore-link:hover {
+      background-color: #eeeeee;
+    }
+
+    .footer {
+      width: 100%;
+      border-top: 1px solid #f1f5f9;
+      background-color: #f8fafc;
+      margin-top: auto;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4rem 3rem;
+      max-width: 1280px;
+      margin: 0 auto;
+      gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+      .footer-container {
+        flex-direction: row;
+      }
+    }
+
+    .footer-logo {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      color: #0f172a;
+      font-size: 1.125rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+
+    .footer-link {
+      color: #64748b;
+      font-size: 0.875rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      opacity: 0.8;
+      transition: opacity 0.3s, color 0.3s;
+    }
+
+    .footer-link:hover {
+      opacity: 1;
+      color: #0ea5e9;
+    }
+
+    .footer-copyright {
+      font-size: 0.875rem;
+      color: #64748b;
     }
   </style>
 </head>
-<body class="font-body antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
-<!-- TopNavBar (Linear/Transactional - Suppressed) -->
-<!-- Navigation is suppressed to focus user on the task of submitting a story. -->
-<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-md border-b border-slate-200/10 shadow-[0_20px_40px_rgba(26,28,28,0.04)] hidden md:block">
-<div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
-<a class="text-xl font-bold tracking-tighter text-slate-900 font-headline" href="/">Relay Our Stories</a>
-<div class="hidden"></div>
-<div class="flex items-center gap-4">
-<a class="text-slate-600 font-medium hover:text-sky-500 transition-all duration-300 font-['Manrope'] text-sm" href="/">Cancel</a>
+<body>
+<nav class="header-desktop">
+<div class="header-container">
+<a class="logo" href="/">Relay Our Stories</a>
+<div class="nav-actions">
+<a class="cancel-link" href="/">Cancel</a>
 </div>
 </div>
 </nav>
-<!-- Mobile Simple Header for Transactional view -->
-<header class="md:hidden flex items-center justify-between px-6 py-4 bg-surface-container-lowest/80 backdrop-blur-lg sticky top-0 z-40 border-b border-outline-variant/15">
-<a class="font-headline font-bold text-lg text-on-surface" href="/">Relay Our Stories</a>
-<a class="text-on-surface-variant text-sm font-medium" href="/">Cancel</a>
+<header class="header-mobile">
+<a class="logo" href="/">Relay Our Stories</a>
+<a class="cancel-link" href="/">Cancel</a>
 </header>
-<main class="flex-1 w-full max-w-3xl mx-auto px-6 py-16 md:py-32">
-<!-- Hero Section -->
-<section class="mb-16">
-<h1 class="font-headline font-extrabold text-4xl md:text-5xl tracking-tight text-on-surface mb-4">Submit Your Story</h1>
-<p class="font-body text-lg text-on-surface-variant max-w-xl">Share your voice and be part of Botswana’s digital narrative.</p>
+<main class="main-content">
+<section class="hero-section">
+<h1 class="hero-title">Submit Your Story</h1>
+<p class="hero-subtitle">Share your voice and be part of Botswana’s digital narrative.</p>
 </section>
-<!-- 3-Step Guide (Bento Grid Style) -->
-<section class="mb-16 grid grid-cols-1 md:grid-cols-3 gap-4">
-<div class="bg-surface-container-lowest rounded-xl p-6 relative overflow-hidden group">
-<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center mb-4 text-primary font-headline font-bold">1</div>
-<h3 class="font-headline font-semibold text-on-surface mb-2">Upload Video</h3>
-<p class="font-body text-sm text-on-surface-variant">Host your content on YouTube or TikTok first.</p>
+<section class="steps-grid">
+<div class="step-card">
+<div class="step-hover-bg"></div>
+<div class="step-number">1</div>
+<h3 class="step-title">Upload Video</h3>
+<p class="step-desc">Host your content on YouTube or TikTok first.</p>
 </div>
-<div class="bg-surface-container-lowest rounded-xl p-6 relative overflow-hidden group">
-<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center mb-4 text-primary font-headline font-bold">2</div>
-<h3 class="font-headline font-semibold text-on-surface mb-2">Prepare Details</h3>
-<p class="font-body text-sm text-on-surface-variant">Get your title, description, and thumbnail ready.</p>
+<div class="step-card">
+<div class="step-hover-bg"></div>
+<div class="step-number">2</div>
+<h3 class="step-title">Prepare Details</h3>
+<p class="step-desc">Get your title, description, and thumbnail ready.</p>
 </div>
-<div class="bg-surface-container-lowest rounded-xl p-6 relative overflow-hidden group">
-<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center mb-4 text-primary font-headline font-bold">3</div>
-<h3 class="font-headline font-semibold text-on-surface mb-2">Submit &amp; Review</h3>
-<p class="font-body text-sm text-on-surface-variant">Send it to us for review before publishing.</p>
+<div class="step-card">
+<div class="step-hover-bg"></div>
+<div class="step-number">3</div>
+<h3 class="step-title">Submit &amp; Review</h3>
+<p class="step-desc">Send it to us for review before publishing.</p>
 </div>
 </section>
-<!-- Guidelines Section -->
-<section class="mb-16 bg-primary-fixed/20 rounded-xl p-8 border border-primary/10">
-<div class="flex items-start gap-4">
-<span class="material-symbols-outlined text-primary mt-1" data-icon="info" data-weight="fill" style="font-variation-settings: 'FILL' 1;">info</span>
+<section class="guidelines-section">
+<span class="material-symbols-outlined guidelines-icon" data-icon="info" data-weight="fill" style="font-variation-settings: 'FILL' 1;">info</span>
 <div>
-<h2 class="font-headline font-semibold text-lg text-on-primary-container mb-3">Submission Guidelines</h2>
-<ul class="font-body text-sm text-on-surface-variant space-y-2 list-none">
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/50"></span> Original content representing Botswana.</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/50"></span> Must be hosted externally (YouTube/TikTok).</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/50"></span> Use descriptive titles and detailed summaries.</li>
-<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-primary/50"></span> Ensure high-quality audio and visual presentation.</li>
+<h2 class="guidelines-title">Submission Guidelines</h2>
+<ul class="guidelines-list">
+<li><span class="guidelines-bullet"></span> Original content representing Botswana.</li>
+<li><span class="guidelines-bullet"></span> Must be hosted externally (YouTube/TikTok).</li>
+<li><span class="guidelines-bullet"></span> Use descriptive titles and detailed summaries.</li>
+<li><span class="guidelines-bullet"></span> Ensure high-quality audio and visual presentation.</li>
 </ul>
 </div>
-</div>
 </section>
-<!-- Main Form -->
-<form class="space-y-12">
-<!-- Section A: Creator Details -->
-<section class="bg-surface-container-lowest rounded-2xl p-8 md:p-10 shadow-[0_20px_40px_rgba(26,28,28,0.02)]">
-<h3 class="font-headline font-bold text-xl text-on-surface mb-6 flex items-center gap-2 border-b border-outline-variant/15 pb-4">
-<span class="material-symbols-outlined text-primary" data-icon="person">person</span> Creator Details
+<form class="form-container">
+<section class="form-section">
+<h3 class="section-header">
+<span class="material-symbols-outlined section-icon" data-icon="person">person</span> Creator Details
         </h3>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<div class="space-y-2">
-<label class="font-label text-sm font-semibold tracking-wide uppercase text-on-surface-variant" for="fullName">Full Name</label>
-<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-colors text-on-surface px-0 py-2 font-body placeholder:text-outline" id="fullName" placeholder="Enter your full name" type="text"/>
+<div class="form-grid">
+<div class="input-group">
+<label class="input-label" for="fullName">Full Name</label>
+<input class="input-field" id="fullName" placeholder="Enter your full name" type="text"/>
 </div>
-<div class="space-y-2">
-<label class="font-label text-sm font-semibold tracking-wide uppercase text-on-surface-variant" for="creatorName">Creator Name</label>
-<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-colors text-on-surface px-0 py-2 font-body placeholder:text-outline" id="creatorName" placeholder="Your brand or channel name" type="text"/>
+<div class="input-group">
+<label class="input-label" for="creatorName">Creator Name</label>
+<input class="input-field" id="creatorName" placeholder="Your brand or channel name" type="text"/>
 </div>
-<div class="space-y-2 md:col-span-2">
-<label class="font-label text-sm font-semibold tracking-wide uppercase text-on-surface-variant" for="email">Email Address</label>
-<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-colors text-on-surface px-0 py-2 font-body placeholder:text-outline" id="email" placeholder="For communication purposes" type="email"/>
+<div class="input-group col-span-2">
+<label class="input-label" for="email">Email Address</label>
+<input class="input-field" id="email" placeholder="For communication purposes" type="email"/>
 </div>
 </div>
 </section>
-<!-- Section B: Story Details -->
-<section class="bg-surface-container-lowest rounded-2xl p-8 md:p-10 shadow-[0_20px_40px_rgba(26,28,28,0.02)]">
-<h3 class="font-headline font-bold text-xl text-on-surface mb-6 flex items-center gap-2 border-b border-outline-variant/15 pb-4">
-<span class="material-symbols-outlined text-primary" data-icon="edit_document">edit_document</span> Story Details
+<section class="form-section">
+<h3 class="section-header">
+<span class="material-symbols-outlined section-icon" data-icon="edit_document">edit_document</span> Story Details
         </h3>
-<div class="space-y-6">
-<div class="space-y-2">
-<label class="font-label text-sm font-semibold tracking-wide uppercase text-on-surface-variant" for="title">Story Title</label>
-<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-colors text-on-surface px-0 py-2 font-body text-lg placeholder:text-outline" id="title" placeholder="A compelling title for your story" type="text"/>
+<div class="form-container" style="gap: 1.5rem;">
+<div class="input-group">
+<label class="input-label" for="title">Story Title</label>
+<input class="input-field" id="title" placeholder="A compelling title for your story" type="text"/>
 </div>
-<div class="space-y-2">
-<label class="font-label text-sm font-semibold tracking-wide uppercase text-on-surface-variant" for="description">Description</label>
-<textarea class="w-full bg-surface-container-low rounded-xl border-0 ring-1 ring-outline-variant/30 focus:ring-2 focus:ring-primary transition-shadow text-on-surface p-4 font-body resize-none placeholder:text-outline" id="description" placeholder="Tell us about the story behind the video..." rows="4"></textarea>
+<div class="input-group">
+<label class="input-label" for="description">Description</label>
+<textarea class="input-textarea" id="description" placeholder="Tell us about the story behind the video..." rows="4"></textarea>
 </div>
 </div>
 </section>
-<!-- Section C: Content Details -->
-<section class="bg-surface-container-lowest rounded-2xl p-8 md:p-10 shadow-[0_20px_40px_rgba(26,28,28,0.02)]">
-<h3 class="font-headline font-bold text-xl text-on-surface mb-6 flex items-center gap-2 border-b border-outline-variant/15 pb-4">
-<span class="material-symbols-outlined text-primary" data-icon="movie">movie</span> Content Details
+<section class="form-section">
+<h3 class="section-header">
+<span class="material-symbols-outlined section-icon" data-icon="movie">movie</span> Content Details
         </h3>
-<div class="space-y-6">
-<div class="space-y-2">
-<label class="font-label text-sm font-semibold tracking-wide uppercase text-on-surface-variant" for="category">Category</label>
-<select class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-colors text-on-surface px-0 py-2 font-body" id="category">
+<div class="form-container" style="gap: 1.5rem;">
+<div class="input-group">
+<label class="input-label" for="category">Category</label>
+<select class="input-field" id="category">
 <option disabled="" selected="" value="">Select a category</option>
 <option value="culture">Culture</option>
 <option value="creativity">Creativity</option>
@@ -208,60 +640,52 @@
 <option value="athletics">Athletics</option>
 </select>
 </div>
-<div class="space-y-2">
-<label class="font-label text-sm font-semibold tracking-wide uppercase text-on-surface-variant" for="videoLink">Video Link URL</label>
-<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-colors text-on-surface px-0 py-2 font-body placeholder:text-outline" id="videoLink" placeholder="https://youtube.com/watch?v=..." type="url"/>
+<div class="input-group">
+<label class="input-label" for="videoLink">Video Link URL</label>
+<input class="input-field" id="videoLink" placeholder="https://youtube.com/watch?v=..." type="url"/>
 </div>
-<div class="space-y-2 pt-2">
-<label class="font-label text-sm font-semibold tracking-wide uppercase text-on-surface-variant block mb-2">Thumbnail</label>
-<div class="border-2 border-dashed border-outline-variant/50 rounded-xl p-8 text-center hover:bg-surface-container-low/50 transition-colors cursor-pointer group">
-<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors text-3xl mb-2" data-icon="cloud_upload">cloud_upload</span>
-<p class="font-body text-sm text-on-surface-variant">Drag and drop your thumbnail image, or <span class="text-primary font-semibold">browse</span></p>
-<input accept="image/*" class="hidden" id="thumbnail" type="file"/>
+<div class="input-group" style="padding-top: 0.5rem;">
+<label class="input-label" style="margin-bottom: 0.5rem;">Thumbnail</label>
+<div class="file-upload-zone">
+<span class="material-symbols-outlined upload-icon" data-icon="cloud_upload">cloud_upload</span>
+<p class="upload-text">Drag and drop your thumbnail image, or <span class="upload-text-highlight">browse</span></p>
+<input accept="image/*" id="thumbnail" style="display: none;" type="file"/>
 </div>
 </div>
 </div>
 </section>
-<!-- Section D: Optional Location -->
-<section class="bg-surface-container-lowest rounded-2xl p-8 md:p-10 shadow-[0_20px_40px_rgba(26,28,28,0.02)]">
-<h3 class="font-headline font-bold text-xl text-on-surface mb-6 flex items-center gap-2 border-b border-outline-variant/15 pb-4">
-<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span> Location (Optional)
+<section class="form-section">
+<h3 class="section-header">
+<span class="material-symbols-outlined section-icon" data-icon="location_on">location_on</span> Location (Optional)
         </h3>
-<div class="space-y-2">
-<label class="font-label text-sm font-semibold tracking-wide uppercase text-on-surface-variant" for="location">Where was this filmed?</label>
-<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-primary transition-colors text-on-surface px-0 py-2 font-body placeholder:text-outline" id="location" placeholder="e.g., Gaborone, Maun, Francistown" type="text"/>
+<div class="input-group">
+<label class="input-label" for="location">Where was this filmed?</label>
+<input class="input-field" id="location" placeholder="e.g., Gaborone, Maun, Francistown" type="text"/>
 </div>
 </section>
-<!-- Submit Action -->
-<div class="pt-8 flex flex-col items-center gap-6">
-<button class="w-full md:w-auto px-12 py-4 bg-gradient-to-br from-primary to-primary-container text-white font-headline font-bold rounded-lg shadow-[0_10px_25px_rgba(40,98,143,0.3)] hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 text-lg" type="button">
+<div class="submit-container">
+<button class="submit-button" type="button">
           Submit Story
         </button>
-<!-- Success Message (Hidden) -->
-<div class="hidden bg-surface-container-lowest border border-outline-variant/20 rounded-xl p-6 text-center max-w-md w-full" id="successMessage">
-<span class="material-symbols-outlined text-green-500 text-4xl mb-2" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
-<p class="font-body text-on-surface">Thank you. Your story has been received and will be reviewed before publishing.</p>
-</div>
-<div class="text-center mt-8 pt-8 border-t border-outline-variant/15 w-full">
-<p class="font-body text-sm text-on-surface-variant mb-4">Want to explore stories?</p>
-<a class="inline-block px-6 py-2 border border-outline-variant/20 rounded-lg text-primary font-headline font-semibold hover:bg-surface-container transition-colors" href="/">View Stories</a>
+<div class="explore-section">
+<p class="explore-text">Want to explore stories?</p>
+<a class="explore-link" href="/">View Stories</a>
 </div>
 </div>
 </form>
 </main>
-<!-- Footer -->
-<footer class="w-full border-t border-slate-100 dark:border-slate-900 bg-slate-50 dark:bg-slate-950 mt-auto">
-<div class="flex flex-col md:flex-row justify-between items-center py-16 px-12 max-w-7xl mx-auto gap-8">
-<div class="font-['Plus_Jakarta_Sans'] font-extrabold text-slate-900 dark:text-white text-lg">
+<footer class="footer">
+<div class="footer-container">
+<div class="footer-logo">
         Relay Our Stories
       </div>
-<div class="flex flex-wrap justify-center gap-6">
-<a class="text-slate-500 dark:text-slate-400 font-['Manrope'] text-sm tracking-wide hover:text-sky-500 dark:hover:text-sky-300 underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
-<a class="text-slate-500 dark:text-slate-400 font-['Manrope'] text-sm tracking-wide hover:text-sky-500 dark:hover:text-sky-300 underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity" href="#">Terms of Service</a>
-<a class="text-slate-500 dark:text-slate-400 font-['Manrope'] text-sm tracking-wide hover:text-sky-500 dark:hover:text-sky-300 underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity" href="#">Community Guidelines</a>
-<a class="text-slate-500 dark:text-slate-400 font-['Manrope'] text-sm tracking-wide hover:text-sky-500 dark:hover:text-sky-300 underline underline-offset-4 opacity-80 hover:opacity-100 transition-opacity" href="#">Contact Support</a>
+<div class="footer-links">
+<a class="footer-link" href="#">Privacy Policy</a>
+<a class="footer-link" href="#">Terms of Service</a>
+<a class="footer-link" href="#">Community Guidelines</a>
+<a class="footer-link" href="#">Contact Support</a>
 </div>
-<div class="font-['Manrope'] text-sm tracking-wide text-slate-500 dark:text-slate-400">
+<div class="footer-copyright">
         © 2026 Relay Our Stories. The Digital Pulse of Botswana.
       </div>
 </div>
