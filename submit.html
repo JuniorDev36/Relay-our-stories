@@ -690,4 +690,140 @@
       </div>
 </div>
 </footer>
-</body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Supabase CDN -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Supabase client init -->
+<script src="supabase.js"></script>
+<!-- Form handling script -->
+<script>
+  (function() {
+    // DOM elements
+    const form = document.querySelector('.form-container');           // The form wrapper
+    const submitBtn = document.querySelector('.submit-button');
+    const fileInput = document.getElementById('thumbnail');
+    const fileZone = document.querySelector('.file-upload-zone');
+
+    // Make the hidden file input clickable from the upload zone
+    if (fileZone && fileInput) {
+      fileZone.addEventListener('click', () => fileInput.click());
+
+      // Optional: show selected file name
+      fileInput.addEventListener('change', () => {
+        const file = fileInput.files[0];
+        if (file) {
+          fileZone.querySelector('.upload-text').innerHTML =
+            `Selected: <strong>${file.name}</strong>`;
+        }
+      });
+    }
+
+    // Form submission handler
+    async function handleSubmit(e) {
+      e.preventDefault(); // not really a form submit, but safe
+
+      // ---------- 1. Capture form values ----------
+      const title = document.getElementById('title').value.trim();
+      const description = document.getElementById('description').value.trim();
+      const category = document.getElementById('category').value;
+      const videoLink = document.getElementById('videoLink').value.trim();
+      const creatorName = document.getElementById('creatorName').value.trim();
+      const location = document.getElementById('location').value.trim();
+      const thumbnailFile = fileInput.files[0];
+
+      // Basic validation
+      if (!title || !creatorName || !videoLink) {
+        alert('Please fill in Title, Creator Name, and Video Link at minimum.');
+        return;
+      }
+
+      if (!thumbnailFile) {
+        alert('Please select a thumbnail image.');
+        return;
+      }
+
+      // Disable button to prevent double submission
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+
+      try {
+        // ---------- 2. Upload thumbnail to Supabase Storage ----------
+        const fileExt = thumbnailFile.name.split('.').pop();
+        const fileName = `${Date.now()}_${Math.random().toString(36).substring(2)}.${fileExt}`;
+        const filePath = `public/${fileName}`;   // store in a 'public' folder
+
+        console.log('Uploading thumbnail:', fileName);
+        const { data: uploadData, error: uploadError } = await supabase.storage
+          .from('thumbnails')
+          .upload(filePath, thumbnailFile, {
+            cacheControl: '3600',
+            upsert: false
+          });
+
+        if (uploadError) {
+          console.error('Upload error:', uploadError);
+          throw new Error('Thumbnail upload failed: ' + uploadError.message);
+        }
+
+        console.log('Upload successful:', uploadData);
+
+        // ---------- 3. Get public URL ----------
+        const { data: publicUrlData } = supabase.storage
+          .from('thumbnails')
+          .getPublicUrl(filePath);
+
+        const thumbnailUrl = publicUrlData.publicUrl;
+        console.log('Thumbnail public URL:', thumbnailUrl);
+
+        // ---------- 4. Insert into "stories" table ----------
+        const story = {
+          title,
+          description,
+          category: category || null,
+          video_url: videoLink,
+          thumbnail_url: thumbnailUrl,
+          creator_name: creatorName,
+          location: location || null,
+          status: 'pending'
+        };
+
+        console.log('Inserting story:', story);
+        const { data: insertData, error: insertError } = await supabase
+          .from('stories')
+          .insert([story])
+          .select();   // return inserted row (optional)
+
+        if (insertError) {
+          console.error('Insert error:', insertError);
+          throw new Error('Failed to save story: ' + insertError.message);
+        }
+
+        console.log('Story saved:', insertData);
+
+        // ---------- Success message ----------
+        alert('Your story has been submitted! It will appear after approval.');
+        // Optionally reset the form
+        document.querySelectorAll('.input-field, .input-textarea').forEach(el => {
+          if (el.tagName === 'SELECT') el.selectedIndex = 0;
+          else el.value = '';
+        });
+        fileInput.value = '';
+        fileZone.querySelector('.upload-text').innerHTML =
+          'Drag and drop your thumbnail image, or <span class="upload-text-highlight">browse</span>';
+
+      } catch (err) {
+        console.error(err);
+        alert('Something went wrong. Please try again.\n' + err.message);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Story';
+      }
+    }
+
+    // Attach event listener
+    submitBtn.addEventListener('click', handleSubmit);
+  })();
+</script>
+
+</body>
+</html>
