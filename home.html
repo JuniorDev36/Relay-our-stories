@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Paused</title>
+    <style>
+        :root {
+            --text-primary: #1a1a1a;
+            --text-secondary: #555555;
+            --text-muted: #777777;
+            --border: #e0e0e0;
+            --accent: #2c2c2c;
+            --button-bg: #1a1a1a;
+            --button-text: #ffffff;
+            --button-hover: #333333;
+            --shadow-soft: 0 2px 16px rgba(0, 0, 0, 0.06);
+            --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #ffffff;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            padding: 24px;
+        }
+
+        /* Subtle grid background for depth */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                linear-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 70%);
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 580px;
+            width: 100%;
+            padding: 48px 40px;
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-card);
+        }
+
+        /* Status indicator */
+        .status-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #f9f9f9;
+            border: 1px solid #eeeeee;
+            border-radius: 50px;
+            padding: 8px 18px;
+            margin-bottom: 32px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #666666;
+            letter-spacing: 0.01em;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #f59e0b;
+            animation: pulse-dot 2.2s ease-in-out infinite;
+            box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+        }
+
+        @keyframes pulse-dot {
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+            }
+        }
+
+        .icon-circle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: #f5f5f5;
+            margin-bottom: 24px;
+            border: 1px solid #eaeaea;
+        }
+
+        .icon-circle svg {
+            width: 28px;
+            height: 28px;
+            stroke: #555555;
+            fill: none;
+            stroke-width: 1.8;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            color: #666666;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .reason {
+            display: inline-block;
+            background: #fafafa;
+            border: 1px solid #eeeeee;
+            border-radius: 6px;
+            padding: 6px 14px;
+            font-size: 0.9rem;
+            color: #555555;
+            margin-bottom: 28px;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+
+        .divider {
+            width: 40px;
+            height: 2px;
+            background: #e0e0e0;
+            margin: 0 auto 24px;
+            border-radius: 1px;
+        }
+
+        .contact-card {
+            background: #fafafa;
+            border: 1px solid #eeeeee;
+            border-radius: var(--radius-sm);
+            padding: 20px 24px;
+            margin-top: 8px;
+            text-align: left;
+        }
+
+        .contact-card p {
+            font-size: 0.9rem;
+            color: #555555;
+            margin-bottom: 4px;
+        }
+
+        .contact-card .label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #999999;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            background: #ffffff;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            text-decoration: none;
+            color: #333333;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .contact-method:hover {
+            background: #f5f5f5;
+            border-color: #d5d5d5;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+
+        .contact-method svg {
+            width: 18px;
+            height: 18px;
+            stroke: #666666;
+            fill: none;
+            stroke-width: 1.8;
+            flex-shrink: 0;
+        }
+
+        .footer-note {
+            margin-top: 20px;
+            font-size: 0.78rem;
+            color: #aaaaaa;
+            letter-spacing: 0.02em;
+        }
+
+        /* Responsive */
+        @media (max-width: 500px) {
+            .container {
+                padding: 32px 20px;
+                border-radius: 10px;
+            }
+            h1 {
+                font-size: 1.4rem;
+            }
+            .status-row {
+                font-size: 0.78rem;
+                padding: 6px 14px;
+                gap: 7px;
+            }
+            .contact-card {
+                padding: 16px 18px;
+            }
+            .contact-method {
+                font-size: 0.82rem;
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Status Badge -->
+        <div class="status-row">
+            <span class="status-dot"></span>
+            Project Paused
+        </div>
+
+        <!-- Icon -->
+        <div class="icon-circle">
+            <!-- Pause circle icon -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="9.5" y1="8" x2="9.5" y2="16" stroke-linecap="round" />
+                <line x1="14.5" y1="8" x2="14.5" y2="16" stroke-linecap="round" />
+            </svg>
+        </div>
+
+        <!-- Heading -->
+        <h1>This Project Is Currently Paused</h1>
+        <p class="subtitle">The website you are trying to access is temporarily unavailable.</p>
+
+        <!-- Reason (subtle but clear) -->
+        <span class="reason">due to outstanding issues</span>
+
+        <div class="divider"></div>
+
+        <!-- Contact Card -->
+        <div class="contact-card">
+            <p class="label">Contact the Developer</p>
+            <p style="font-size:0.85rem;color:#777;margin-bottom:6px;">
+                If you are the site owner, please reach out to resolve this matter and restore service.
+            </p>
+            <div class="contact-methods">
+                <!-- Email -->
+                <a href="mailto:johntsholo@yahoo.com" class="contact-method" title="Send an email">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="M2 6l10 7 10-7" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    johntsholo@yahoo.com
+                </a>
+
+                <!-- Phone -->
+                <a href="tel:+26772184786" class="contact-method" title="Call">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                        d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 […]"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    +267 72184786
+                </a>
+
+                <!-- WhatsApp (optional) -->
+                <a href="https://wa.me/26772184786" class="contact-method" title="Chat on WhatsApp" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 11.5a8.5 8.5 0 01-8.5 8.5 8.45 8.45 0 01-4.06-1.03L3 21l1.13-5.08A8.45 8.45 0 013 11.5 8.5 8.5 0 0111.5 3 8.5 8.5 0 0121 11.5z"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M9 9h.01M12 9h.01M15 9h.01M9 14h6" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <p class="footer-note">
+            This page will be removed once all outstanding matters are resolved.<br>
+            Thank you for your understanding.
+        </p>
+    </div>
+
+</body>
+</html>
